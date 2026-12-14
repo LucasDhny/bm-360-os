@@ -1,0 +1,67 @@
+/* Mise en page PDF vectorielle professionnelle (@media print) — zéro débordement, zéro coupure */
+
+@page {
+  size: A4 portrait;
+  margin: 14mm 14mm 16mm 14mm;
+}
+
+.print-only-sheet {
+  display: none;
+}
+
+@media print {
+  html,
+  body,
+  .dark {
+    background: #ffffff !important;
+    color: #0f172a !important;
+    color-scheme: light !important;
+    -webkit-print-color-adjust: exact !important;
+    print-color-adjust: exact !important;
+    margin: 0 !important;
+    padding: 0 !important;
+    width: 100% !important;
+  }
+
+  /* Masque toute l'interface interactive dès que la page est imprimée */
+  .no-print-screen,
+  body.bm360-printing-sheet .no-print-screen {
+    display: none !important;
+  }
+
+  .print-only-sheet,
+  body.bm360-printing-sheet .print-only-sheet {
+    display: block !important;
+    width: 100% !important;
+    max-width: none !important;
+    overflow: visible !important;
+  }
+
+  /* Répète les en-têtes de tableaux sur chaque page et empêche les coupures internes */
+  table {
+    width: 100% !important;
+    border-collapse: collapse !important;
+  }
+
+  thead {
+    display: table-header-group !important;
+  }
+
+  tr,
+  .print-avoid-break {
+    break-inside: avoid !important;
+    page-break-inside: avoid !important;
+  }
+
+  h1,
+  h2,
+  h3 {
+    break-after: avoid !important;
+    page-break-after: avoid !important;
+  }
+
+  .print-page-break {
+    break-before: page !important;
+    page-break-before: always !important;
+  }
+}

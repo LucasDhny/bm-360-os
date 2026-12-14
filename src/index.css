@@ -1,0 +1,25 @@
+@import "tailwindcss";
+@import "./styles/print.css";
+
+@custom-variant dark (&:where(.dark, .dark *));
+
+:root {
+  --vertical-accent: #4f46e5;
+  --vertical-accent-soft: #eef2ff;
+  --vertical-accent-border: #c7d2fe;
+}
+
+[data-vertical="ingenierie-industrie"] {
+  --vertical-accent: #d97706;
+  --vertical-accent-soft: #fffbeb;
+  --vertical-accent-border: #fde68a;
+}
+
+@media print {
+  :root,
+  .dark {
+    color-scheme: light !important;
+    background: #ffffff !important;
+    color: #0f172a !important;
+  }
+}
